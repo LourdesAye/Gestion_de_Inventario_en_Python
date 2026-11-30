@@ -111,10 +111,10 @@ def actualizar_producto():
         nueva_cantidad = int(input("Ingrese la nueva cantidad: "))
         while nueva_cantidad < 0:
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese cantidad")
-            nueva_cantidad = int(input("Ingrese la nueva cantidad de peliculas"))
+            nueva_cantidad = int(input("Ingrese la nueva cantidad:"))
         inventario[codigo]["cantidad"] = nueva_cantidad
         print()
-        print("El Producto", inventario[codigo]["nombre"], "se actualizado con éxito.")
+        print("El Producto", inventario[codigo]["nombre"], "se actualizó con éxito.")
         print()
     else:
         print("Producto no encontrado.")
@@ -126,9 +126,9 @@ def eliminar_producto():
     codigo = int(input("Ingrese el código del producto que desea eliminar: "))
     print()
     if codigo in inventario:
-        produto_borrado = inventario[codigo]["nombre"]
+        producto_borrado = inventario[codigo]["nombre"]
         del inventario[codigo]
-        print(f"Producto {produto_borrado} con código {codigo} eliminado con éxito.")
+        print(f"Producto {producto_borrado} con código {codigo} eliminado con éxito.")
     else:
          print("Producto no encontrado.")
     print()
