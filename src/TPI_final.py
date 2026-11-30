@@ -66,10 +66,10 @@ def registrar_producto():
         print("ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK")
         print()
     else:
-        descripcion = input("Ingrese la descripcion del producto: ").title()
+        descripcion = input("Ingrese la descripción del producto: ").title()
         cantidad = int(input("Ingrese la cantidad: "))
         precio = float(input("Ingrese el precio del producto: "))
-        categoria = input("Ingrese la categoria: ").title()
+        categoria = input("Ingrese la categoría: ").title()
         
         # Agregar el producto al inventario
         inventario[codigo_actual] = {
@@ -80,8 +80,8 @@ def registrar_producto():
             "categoria": categoria}
     
         # Incrementar el código para el siguiente producto
-        codigo_actual += 1
         print(f"Producto {nombre_producto} registrado exitosamente con el código {codigo_actual}")
+        codigo_actual += 1
         print()
     
 def mostrar_productos(): 
@@ -90,7 +90,7 @@ def mostrar_productos():
     if not inventario: #verificando si el inventario esta vacio
         print("El inventario está vacío.") # si esta vacio se muestra mensaje por pantalla
     else:
-        for codigo, datos in inventario.items(): # devuelve tupla (clave,valor) : (numero id unico de producto, diccionario con todos los datos del producto)
+        for codigo, datos in inventario.items(): # devuelve tupla (clave,valor) : (numero 1id unico de producto, diccionario con todos los datos del producto)
             print(f"Código: {codigo}")
             print(f"Nombre: {datos['nombre']}")
             print(f"Descripción: {datos['descripcion']}")
@@ -106,7 +106,7 @@ def actualizar_producto():
     codigo = int(input("Ingrese el código del producto que desea actualizar: "))
     print()
     if codigo in inventario:
-        print(f"Actualmente hay {inventario[codigo]['cantidad']} unidades en stock de {inventario[codigo]["nombre"]}")
+        print(f"Actualmente hay {inventario[codigo]['cantidad']} unidades en stock de {inventario[codigo]['nombre']}")
         print()
         nueva_cantidad = int(input("Ingrese la nueva cantidad: "))
         while nueva_cantidad < 0:
