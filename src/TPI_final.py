@@ -68,7 +68,13 @@ def registrar_producto():
     else:
         descripcion = input("Ingrese la descripción del producto: ").title()
         cantidad = int(input("Ingrese la cantidad: "))
+        while cantidad < 0:
+            print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad")
+            cantidad = int(input("Ingrese nuevamente la cantidad: "))
         precio = float(input("Ingrese el precio del producto: "))
+        while precio < 0:
+            print("EL PRECIO NO PUEDE SER NEGATIVO. Reingrese el precio")
+            precio = float(input("Ingrese nuevamente el precio del producto: "))
         categoria = input("Ingrese la categoría: ").title()
         
         # Agregar el producto al inventario
