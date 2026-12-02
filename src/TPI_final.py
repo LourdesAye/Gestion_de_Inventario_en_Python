@@ -207,24 +207,30 @@ def reporte_bajo_stock():
         print("No hay productos con bajo stock.")
         print()
 
-while True:
-    mostrar_menu()
-    print()
-    opcion = pedir_entero("Seleccione una opción: ")
-    if opcion == 1:
-        registrar_producto()
-    elif opcion == 2:
-        mostrar_productos()
-    elif opcion == 3:
-        actualizar_producto()
-    elif opcion == 4:
-        eliminar_producto()
-    elif opcion == 5:
-        buscar_producto()
-    elif opcion == 6:
-        reporte_bajo_stock()
-    elif opcion == 7:
-        print("Saliendo del programa...")
-        break
-    else:
-        print("Opción inválida. Intente nuevamente.")
+def main():
+    while True:
+        mostrar_menu()
+        print()
+        opcion = pedir_entero("Seleccione una opción: ")
+        if opcion == 1:
+            registrar_producto()
+        elif opcion == 2:
+            mostrar_productos()
+        elif opcion == 3:
+            actualizar_producto()
+        elif opcion == 4:
+            eliminar_producto()
+        elif opcion == 5:
+            buscar_producto()
+        elif opcion == 6:
+            reporte_bajo_stock()
+        elif opcion == 7:
+            print("Saliendo del programa...")
+            break
+        else:
+            print("Opción inválida. Intente nuevamente.")
+
+# Para que el programa solo arranque si lo ejecuta directamente. 
+# Si alguien importa el archivo para reutilizar las funciones, el menú no se dispara solo
+if __name__ == "__main__":
+    main()
