@@ -49,11 +49,35 @@ def mostrar_menu():
     print("5. Buscar producto")
     print("6. Reporte de Bajo Stock")
     print("7. Salir")
-    
+
+def pedir_entero(mensaje):
+    while True:
+        try:
+            return int(pedir_texto(mensaje))
+        except ValueError:
+            print("Debe ingresar un número entero. Intente nuevamente.")
+
+def pedir_float(mensaje):
+    while True:
+        try:
+            return float(pedir_texto(mensaje).replace(",", "."))
+        except ValueError:
+            print("Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.")
+
+def pedir_texto(mensaje:str):
+    return input(mensaje)
+
+def pedir_texto_valido(mensaje):
+    while True:
+        texto = pedir_texto(mensaje).strip()
+        if len(texto) >= 3 and any(caracter.isalpha() for caracter in texto):
+            return texto
+        print("Debe ingresar al menos 3 caracteres e incluir al menos una letra (ejemplo: uva). Inténtelo de nuevo.")
+            
 def registrar_producto():
     global codigo_actual
     print("***Registrar producto***\n")
-    nombre_producto = input("Ingrese el nombre del producto: ")
+    nombre_producto = pedir_texto_valido("Ingrese el nombre del producto: ")
     
     # Verificar si el producto ya está en el inventario por nombre
     producto_existente = False
@@ -66,16 +90,18 @@ def registrar_producto():
         print("ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK")
         print()
     else:
-        descripcion = input("Ingrese la descripción del producto: ").title()
-        cantidad = int(input("Ingrese la cantidad: "))
+        descripcion =pedir_texto_valido("Ingrese la descripción del producto: ").title()
+        cantidad = pedir_entero("Ingrese la cantidad: ")
         while cantidad < 0:
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad")
-            cantidad = int(input("Ingrese nuevamente la cantidad: "))
-        precio = float(input("Ingrese el precio del producto: "))
-        while precio < 0:
-            print("EL PRECIO NO PUEDE SER NEGATIVO. Reingrese el precio")
-            precio = float(input("Ingrese nuevamente el precio del producto: "))
-        categoria = input("Ingrese la categoría: ").title()
+            cantidad = pedir_entero("Ingrese nuevamente la cantidad: ")
+        precio = pedir_float("Ingrese el precio del producto: ")
+        # float("nan") y float("inf") son valores que Python acepta como "número". nan <= 0 da False, así que nan pasaría. 
+        # para cubrir ese caso while not precio > 0
+        while not precio > 0:
+            print("EL PRECIO DEBE SER MAYOR A CERO. Reingrese el precio")
+            precio = pedir_float("Ingrese nuevamente el precio del producto: ")
+        categoria = pedir_texto_valido("Ingrese la categoría: ").title()
         
         # Agregar el producto al inventario
         inventario[codigo_actual] = {
@@ -109,15 +135,15 @@ def mostrar_productos():
 def actualizar_producto():
     print()
     print("*** Actualizar Producto ***\n")
-    codigo = int(input("Ingrese el código del producto que desea actualizar: "))
+    codigo = pedir_entero("Ingrese el código del producto que desea actualizar: ")
     print()
     if codigo in inventario:
         print(f"Actualmente hay {inventario[codigo]['cantidad']} unidades en stock de {inventario[codigo]['nombre']}")
         print()
-        nueva_cantidad = int(input("Ingrese la nueva cantidad: "))
+        nueva_cantidad = pedir_entero("Ingrese la nueva cantidad: ")
         while nueva_cantidad < 0:
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese cantidad")
-            nueva_cantidad = int(input("Ingrese la nueva cantidad:"))
+            nueva_cantidad = pedir_entero("Ingrese la nueva cantidad: ")
         inventario[codigo]["cantidad"] = nueva_cantidad
         print()
         print("El Producto", inventario[codigo]["nombre"], "se actualizó con éxito.")
@@ -129,7 +155,7 @@ def actualizar_producto():
 def eliminar_producto():
     print()
     print("*** Eliminar producto ***\n")
-    codigo = int(input("Ingrese el código del producto que desea eliminar: "))
+    codigo = pedir_entero("Ingrese el código del producto que desea eliminar: ")
     print()
     if codigo in inventario:
         producto_borrado = inventario[codigo]["nombre"]
@@ -142,7 +168,7 @@ def eliminar_producto():
 def buscar_producto():
     print()
     print("*** Buscar producto ***\n")
-    codigo = int(input("Ingrese el código del producto a buscar: ")) # se le solicita al usuario que ingrese el código correspondiente a un producto
+    codigo = pedir_entero("Ingrese el código del producto a buscar: ") # se le solicita al usuario que ingrese el código correspondiente a un producto
     print()
     if codigo in inventario: # si el código existe en el inventario se guardan datos en una variable y luego se muestran
         datos = inventario[codigo]
@@ -159,12 +185,12 @@ def buscar_producto():
 def reporte_bajo_stock():
     print()
     print("*** Reporte de Bajo Stock ***")
-    limite = int(input("Ingrese el límite de stock para generar el reporte: "))
+    limite = pedir_entero("Ingrese el límite de stock para generar el reporte: ")
     while limite < 0:
         print()
         print("El límite no puede ser negativo. Reingrese el valor")
         print()
-        limite = int(input("Ingrese el límite de stock para generar el reporte: "))
+        limite = pedir_entero("Ingrese el límite de stock para generar el reporte: ")
     print()
     print("Productos con stock igual o inferior a", limite, ":")
     print()
@@ -184,7 +210,7 @@ def reporte_bajo_stock():
 while True:
     mostrar_menu()
     print()
-    opcion = int(input("Seleccione una opción: "))
+    opcion = pedir_entero("Seleccione una opción: ")
     if opcion == 1:
         registrar_producto()
     elif opcion == 2:
