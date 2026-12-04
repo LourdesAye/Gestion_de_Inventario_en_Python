@@ -25,7 +25,7 @@ python src/TPI_final.py
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
 - Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
-- - No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
+- No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
 - Solo se valida el formato de los textos, no su sentido: un nombre como `abc` es aceptado.
 
 ## Proceso de mejora (2026)
