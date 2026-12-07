@@ -125,7 +125,7 @@ def mostrar_productos():
     if not inventario: #verificando si el inventario esta vacio
         print("El inventario está vacío.") # si esta vacio se muestra mensaje por pantalla
     else:
-        for codigo, datos in inventario.items(): # devuelve tupla (clave,valor) : (numero 1id unico de producto, diccionario con todos los datos del producto)
+        for codigo, datos in inventario.items(): # devuelve tupla (clave, valor): (código único del producto, diccionario con sus datos)
             print(f"Código: {codigo}")
             print(f"Nombre: {datos['nombre']}")
             print(f"Descripción: {datos['descripcion']}")
