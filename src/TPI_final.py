@@ -69,7 +69,7 @@ def pedir_float(mensaje):
         except ValueError:
             print("Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.")
 
-def pedir_texto(mensaje:str):
+def pedir_texto(mensaje):
     return input(mensaje)
 
 def pedir_texto_valido(mensaje):
