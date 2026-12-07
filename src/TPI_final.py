@@ -209,7 +209,7 @@ def reporte_bajo_stock():
         print()
         limite = pedir_entero("Ingrese el límite de stock para generar el reporte: ")
     print()
-    print("Productos con stock igual o inferior a", limite, ":")
+    print(f"Productos con stock igual o inferior a {limite}:")
     print()
     productos_bajo_stock = False  # Variable para analizar si hay productos con bajo stock
     for codigo, datos in inventario.items():
