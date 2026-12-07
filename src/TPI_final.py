@@ -3,37 +3,37 @@ import math
 #diccionario
 inventario = {
     1: {"nombre": "Manzana", 
-        "descripcion": "fruta fresca y deliciosa", 
+        "descripcion": "Fruta fresca y deliciosa", 
         "cantidad": 10, 
         "precio": 1, 
         "categoria": "Frutas"},
     2: {"nombre": "Naranja", 
-        "descripcion": "fruta ácida pero dulce", 
+        "descripcion": "Fruta ácida pero dulce", 
         "cantidad": 20, 
         "precio": 2, 
         "categoria": "Frutas"},
     3: {"nombre": "Pera", 
-        "descripcion": "fruta fresca pero se pudre rápido", 
+        "descripcion": "Fruta fresca pero se pudre rápido", 
         "cantidad": 30, 
         "precio": 3.5, 
         "categoria": "Frutas"},
     4: {"nombre": "Pomelo", 
-        "descripcion": "fruta ácida pero corta la sed", 
+        "descripcion": "Fruta ácida pero corta la sed", 
         "cantidad": 50, 
         "precio": 0.5, 
         "categoria": "Frutas"},
     5: {"nombre": "Vigilante", 
-        "descripcion": "factura con dulce de membrillo", 
+        "descripcion": "Factura con dulce de membrillo", 
         "cantidad": 20, 
         "precio": 30, 
         "categoria": "Panadería"},
     6: {"nombre": "Bola de Fraile", 
-        "descripcion": "factura redonda rellena de dulce de leche", 
+        "descripcion": "Factura redonda rellena de dulce de leche", 
         "cantidad": 40, 
         "precio": 50, 
         "categoria": "Panadería"},
     7: {"nombre": "Churro", 
-        "descripcion": "factura con relleno de dulce de leche y baño de chocolate", 
+        "descripcion": "Factura con relleno de dulce de leche y baño de chocolate", 
         "cantidad": 40, 
         "precio": 30.50, 
         "categoria": "Panadería"}
@@ -82,7 +82,7 @@ def pedir_texto_valido(mensaje):
 def registrar_producto():
     global codigo_actual
     print("***Registrar producto***\n")
-    nombre_producto = pedir_texto_valido("Ingrese el nombre del producto: ")
+    nombre_producto = pedir_texto_valido("Ingrese el nombre del producto: ").title()
     
     # Verificar si el producto ya está en el inventario por nombre
     producto_existente = False
@@ -95,7 +95,7 @@ def registrar_producto():
         print("ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK")
         print()
     else:
-        descripcion =pedir_texto_valido("Ingrese la descripción del producto: ").title()
+        descripcion = pedir_texto_valido("Ingrese la descripción del producto: ").capitalize()
         cantidad = pedir_entero("Ingrese la cantidad: ")
         while cantidad < 0:
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad")
