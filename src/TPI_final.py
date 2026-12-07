@@ -1,5 +1,7 @@
 import math
 
+PRECIO_MAXIMO = 1_000_000
+
 #diccionario
 inventario = {
     1: {"nombre": "Manzana", 
@@ -101,9 +103,9 @@ def registrar_producto():
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad")
             cantidad = pedir_entero("Ingrese nuevamente la cantidad: ")
         precio = pedir_float("Ingrese el precio del producto: ")
-        while precio <= 0:
-            print("EL PRECIO DEBE SER MAYOR A CERO. Reingrese el precio")
-            precio = pedir_float("Ingrese nuevamente el precio del producto: ")
+        while not (0 < precio <= PRECIO_MAXIMO):
+            print(f"EL PRECIO DEBE SER MAYOR A CERO Y NO SUPERAR {PRECIO_MAXIMO}. Reingrese el precio")
+            precio = pedir_float("Ingrese nuevamente el precio del producto: ")        
         categoria = pedir_texto_valido("Ingrese la categoría: ").title()
         
         # Agregar el producto al inventario
