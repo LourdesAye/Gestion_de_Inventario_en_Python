@@ -130,7 +130,7 @@ def mostrar_productos():
             print(f"Nombre: {datos['nombre']}")
             print(f"Descripción: {datos['descripcion']}")
             print(f"Cantidad: {datos['cantidad']}")
-            print(f"Precio: {datos['precio']}")
+            print(f"Precio: {datos['precio']:.2f}")
             print(f"Categoría: {datos['categoria']}")
             print("-" * 30)
     
@@ -178,7 +178,7 @@ def buscar_producto():
         print("Nombre:", datos['nombre'])
         print("Descripción:", datos['descripcion'])
         print("Cantidad:", datos['cantidad'])
-        print("Precio:", datos['precio'])
+        print(f"Precio: {datos['precio']:.2f}")
         print("Categoría:", datos['categoria'])
         print()
     else:
