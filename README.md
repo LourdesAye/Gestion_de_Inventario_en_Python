@@ -1,8 +1,12 @@
 # Gestión de Inventario en Python
+
 Primer proyecto que hice en Python, del curso de Introducción a Python de Talento Tech (2024). Es una aplicación de consola para gestionar un inventario de productos usando estructuras básicas del lenguaje.
+
+Lo retomé en 2026 para revisarlo, corregirlo y documentarlo. El historial de commits muestra cada cambio.
 
 ## Funcionalidades
 - Registrar, mostrar, actualizar, eliminar y buscar productos
+- Actualizar modifica solo la cantidad en stock (no el resto de los datos)
 - Reporte de productos con bajo stock
 
 ## Conceptos aplicados
@@ -17,19 +21,27 @@ python src/TPI_final.py
 
 ## Supuestos y reglas de validación
 - La cantidad puede ser 0 (producto registrado sin stock), pero no negativa.
-- El precio debe ser mayor a cero.
+- El precio debe ser un número finito, mayor a cero y no superior a 1.000.000 (se rechazan nan e inf).
 - Dos productos no pueden tener el mismo nombre (se compara sin distinguir mayúsculas).
 - Nombre, descripción y categoría deben tener al menos 3 caracteres e incluir al menos una letra.
 - Si se ingresa un dato con formato inválido (por ejemplo, letras donde va un número), el programa avisa y vuelve a pedirlo.
+- Los precios se muestran con dos decimales.
 
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
 - Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
 - No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
 - Solo se valida el formato de los textos, no su sentido: un nombre como `abc` es aceptado.
+- Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
+
+## Posibles mejoras
+- Persistencia de datos: guardar el inventario en un archivo (JSON) o en una base de datos (SQLite) para que no se pierda al cerrar el programa.
+- Permitir actualizar también nombre, descripción, precio y categoría.
 
 ## Proceso de mejora (2026)
-Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) una auditoría del código, usando Repomix para convertir el repositorio en un único archivo legible. Me señaló, entre otras cosas:
+Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas.
+
+**Primera ronda.** Me señaló, entre otras cosas:
 - Un contador que se incrementaba antes de mostrarse, por lo que se informaba el código equivocado al registrar un producto.
 - Comillas dobles dentro de un f-string, que solo funciona desde Python 3.12.
 - Typos y un texto que no correspondía al ejercicio.
@@ -37,13 +49,25 @@ Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude
 - Que convenía aceptar coma y punto como separador decimal.
 - Que el menú estaba suelto al final del archivo, en vez de dentro de una función `main()`.
 
-Corregí cada punto, verifiqué que entendía el motivo y probé el programa con entradas absurdas, lo que me llevó a reforzar la validación de textos. Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
+Corregí cada punto, verifiqué que entendía el motivo y probé el programa con entradas absurdas, lo que me llevó a reforzar la validación de textos. Por mi cuenta detecté además que al registrar un producto se aceptaban cantidades y precios negativos, y agregué esas validaciones.
 
-Por mi cuenta detecté además que al registrar un producto se aceptaban cantidades y precios negativos, y agregué esas validaciones.
+**Segunda ronda.** Volví a pedir una revisión y marcó:
+- `inf` se aceptaba como precio: mi comentario decía que la validación cubría `nan` e `inf`, pero solo cubría `nan`. Ahora `pedir_float` rechaza ambos con `math.isfinite`.
+- Un type hint suelto en `pedir_texto` que contradecía lo que decía este README.
+- Criterio inconsistente de mayúsculas entre nombre, descripción y categoría.
+- Precios mostrados sin formato fijo (`1` y `30.5` en vez de `1.00` y `30.50`).
+- Un comentario con typo.
+
+También las corregí. Grabé un video que verifica las correcciones de validación y de formato de precio.
+
+Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se aceptaba aunque no tiene sentido, y agregué un tope de 1.000.000.
+
+Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
 ## Demo
 - [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU)
 - [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g)
+- [Prueba de formato, rango y precios inválidos (nan, inf) (1:03 min)](https://youtu.be/wkBkuNktnps)
 
 ## Qué aprendí
 - Los fundamentos de Python: ejecutar un programa, pedir datos por consola con `input` y mostrar resultados.
@@ -52,3 +76,4 @@ Por mi cuenta detecté además que al registrar un producto se aceptaban cantida
 - A manejar errores con `try/except` para que el programa no se corte ante entradas inválidas, y a probar con entradas absurdas para encontrar casos que se me escapaban.
 - A estructurar el programa con `main()` y `if __name__ == "__main__"`.
 - Que Python es de tipado dinámico: no hace falta declarar tipos. En este proyecto no usé type hints, pero en proyectos más grandes vi que ser explícita con los tipos ayuda a evitar errores.
+- A verificar las correcciones ejecutando el programa con entradas inválidas y dejando la prueba grabada, en lugar de dar por hecho que el cambio funciona.
