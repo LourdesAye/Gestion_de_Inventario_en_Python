@@ -1,3 +1,5 @@
+import math
+
 #diccionario
 inventario = {
     1: {"nombre": "Manzana", 
@@ -60,7 +62,10 @@ def pedir_entero(mensaje):
 def pedir_float(mensaje):
     while True:
         try:
-            return float(pedir_texto(mensaje).replace(",", "."))
+            valor = float(pedir_texto(mensaje).replace(",", "."))
+            if not math.isfinite(valor):
+                raise ValueError
+            return valor
         except ValueError:
             print("Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.")
 
@@ -96,9 +101,7 @@ def registrar_producto():
             print("LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad")
             cantidad = pedir_entero("Ingrese nuevamente la cantidad: ")
         precio = pedir_float("Ingrese el precio del producto: ")
-        # float("nan") y float("inf") son valores que Python acepta como "número". nan <= 0 da False, así que nan pasaría. 
-        # para cubrir ese caso while not precio > 0
-        while not precio > 0:
+        while precio <= 0:
             print("EL PRECIO DEBE SER MAYOR A CERO. Reingrese el precio")
             precio = pedir_float("Ingrese nuevamente el precio del producto: ")
         categoria = pedir_texto_valido("Ingrese la categoría: ").title()
