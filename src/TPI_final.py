@@ -80,11 +80,23 @@ def pedir_texto_valido(mensaje):
         if len(texto) >= 3 and any(caracter.isalpha() for caracter in texto):
             return texto
         print("Debe ingresar al menos 3 caracteres e incluir al menos una letra (ejemplo: uva). Inténtelo de nuevo.")
-            
+
+PALABRAS_MENORES = {"de", "del", "la", "las", "el", "los", "y", "con", "en", "a", "al", "para"}
+
+def formatear_titulo(texto):
+    palabras = texto.lower().split()
+    resultado = []
+    for i, palabra in enumerate(palabras):
+        if i > 0 and palabra in PALABRAS_MENORES:
+            resultado.append(palabra)
+        else:
+            resultado.append(palabra.capitalize())
+    return " ".join(resultado)
+    
 def registrar_producto():
     global codigo_actual
     print("***Registrar producto***\n")
-    nombre_producto = pedir_texto_valido("Ingrese el nombre del producto: ").title()
+    nombre_producto = formatear_titulo(pedir_texto_valido("Ingrese el nombre del producto: "))
     
     # Verificar si el producto ya está en el inventario por nombre
     producto_existente = False
@@ -106,7 +118,7 @@ def registrar_producto():
         while not (0 < precio <= PRECIO_MAXIMO):
             print(f"EL PRECIO DEBE SER MAYOR A CERO Y NO SUPERAR {PRECIO_MAXIMO}. Reingrese el precio")
             precio = pedir_float("Ingrese nuevamente el precio del producto: ")        
-        categoria = pedir_texto_valido("Ingrese la categoría: ").title()
+        categoria = formatear_titulo(pedir_texto_valido("Ingrese la categoría: "))
         
         # Agregar el producto al inventario
         inventario[codigo_actual] = {
