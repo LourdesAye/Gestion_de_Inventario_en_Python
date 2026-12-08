@@ -28,14 +28,14 @@ python src/TPI_final.py
 - Nombre, descripción y categoría deben tener al menos 3 caracteres e incluir al menos una letra.
 - Si se ingresa un dato con formato inválido (por ejemplo, letras donde va un número), el programa avisa y vuelve a pedirlo.
 - Los precios se muestran con dos decimales.
+- Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
+- Nombre y categoría se guardan con mayúscula inicial en cada palabra, salvo conectores como "de" o "y" (por ejemplo, `Bola de Fraile`).
 
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
-- Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
 - No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
 - Solo se valida el formato de los textos, no su sentido: un nombre como `abc` es aceptado.
 - Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
-- Nombre y categoría se guardan con mayúscula inicial en cada palabra, salvo conectores como "de" o "y" (por ejemplo, `Bola de Fraile`).
 
 ## Posibles mejoras
 - Persistencia de datos: guardar el inventario en un archivo (JSON) o en una base de datos (SQLite) para que no se pierda al cerrar el programa.
