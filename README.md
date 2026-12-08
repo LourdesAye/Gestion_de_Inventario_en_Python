@@ -1,8 +1,10 @@
 # Gestión de Inventario en Python
 
-Primer proyecto que hice en Python, del curso de Introducción a Python de Talento Tech (2024). Es una aplicación de consola para gestionar un inventario de productos usando estructuras básicas del lenguaje.
+Primer proyecto que hice en Python, del curso *Programación inicial con Python* (Talento Tech, Agencia de Habilidades para el Futuro, Gobierno de la Ciudad de Buenos Aires, Julio - Diciembre del 2024). Es una aplicación de consola para gestionar un inventario de productos usando estructuras básicas del lenguaje.
 
 Lo retomé en 2026 para revisarlo, corregirlo y documentarlo. El historial de commits muestra cada cambio.
+
+Certificación (emitida el 17/01/2025): [Programación inicial con Python](https://openbadgefactory.com/v1/assertion/b609e934a7f63fe606a4d2ab2ae1f5e5bf29d1bf.html)
 
 ## Funcionalidades
 - Registrar, mostrar, actualizar, eliminar y buscar productos
@@ -33,13 +35,14 @@ python src/TPI_final.py
 - No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
 - Solo se valida el formato de los textos, no su sentido: un nombre como `abc` es aceptado.
 - Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
+- Nombre y categoría se guardan con mayúscula inicial en cada palabra, salvo conectores como "de" o "y" (por ejemplo, `Bola de Fraile`).
 
 ## Posibles mejoras
 - Persistencia de datos: guardar el inventario en un archivo (JSON) o en una base de datos (SQLite) para que no se pierda al cerrar el programa.
 - Permitir actualizar también nombre, descripción, precio y categoría.
 
 ## Proceso de mejora (2026)
-Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas.
+Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas y un ajuste posterior.
 
 **Primera ronda.** Me señaló, entre otras cosas:
 - Un contador que se incrementaba antes de mostrarse, por lo que se informaba el código equivocado al registrar un producto.
@@ -62,12 +65,15 @@ También las corregí. Grabé un video que verifica las correcciones de validaci
 
 Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se aceptaba aunque no tiene sentido, y agregué un tope de 1.000.000.
 
+**Ajuste posterior.** `.title()` ponía en mayúscula los conectores (`Bola De Fraile`). Lo reemplacé por una función propia, `formatear_titulo`, y dejé la prueba escrita en [docs/pruebas-formato-nombres.md](docs/pruebas-formato-nombres.md).
+
 Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
 ## Demo
 - [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU)
 - [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g)
 - [Prueba de formato, rango y precios inválidos (nan, inf) (1:03 min)](https://youtu.be/wkBkuNktnps)
+- [Prueba escrita: formato de nombres y detección de duplicados](docs/pruebas-formato-nombres.md)
 
 ## Qué aprendí
 - Los fundamentos de Python: ejecutar un programa, pedir datos por consola con `input` y mostrar resultados.
