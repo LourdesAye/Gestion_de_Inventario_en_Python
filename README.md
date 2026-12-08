@@ -1,6 +1,6 @@
 # Gestión de Inventario en Python
 
-Primer proyecto que hice en Python, del curso *Programación inicial con Python* (Talento Tech, Agencia de Habilidades para el Futuro, Gobierno de la Ciudad de Buenos Aires, Julio - Diciembre del 2024). Es una aplicación de consola para gestionar un inventario de productos usando estructuras básicas del lenguaje.
+Primer proyecto que hice en Python, del curso *Programación inicial con Python* (Talento Tech, Agencia de Habilidades para el Futuro, Gobierno de la Ciudad de Buenos Aires, septiembre a diciembre de 2024). Es una aplicación de consola para gestionar un inventario de productos usando estructuras básicas del lenguaje.
 
 Lo retomé en 2026 para revisarlo, corregirlo y documentarlo. El historial de commits muestra cada cambio.
 
