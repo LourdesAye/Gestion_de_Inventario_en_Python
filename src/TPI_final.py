@@ -128,8 +128,8 @@ def registrar_producto():
             "precio": precio, 
             "categoria": categoria}
     
-        # Incrementar el código para el siguiente producto
         print(f"Producto {nombre_producto} registrado exitosamente con el código {codigo_actual}")
+        # Incrementar el código para el siguiente producto
         codigo_actual += 1
         print()
     
