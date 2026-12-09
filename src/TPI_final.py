@@ -6,40 +6,40 @@ PALABRAS_MENORES = {"de", "del", "la", "las", "el", "los", "y", "con", "en", "a"
 
 #diccionario
 inventario = {
-    1: {"nombre": "Manzana", 
-        "descripcion": "Fruta fresca y deliciosa", 
-        "cantidad": 10, 
-        "precio": 1, 
+    1: {"nombre": "Manzana",
+        "descripcion": "Fruta fresca y deliciosa",
+        "cantidad": 10,
+        "precio": 1,
         "categoria": "Frutas"},
-    2: {"nombre": "Naranja", 
-        "descripcion": "Fruta ácida pero dulce", 
-        "cantidad": 20, 
-        "precio": 2, 
+    2: {"nombre": "Naranja",
+        "descripcion": "Fruta ácida pero dulce",
+        "cantidad": 20,
+        "precio": 2,
         "categoria": "Frutas"},
-    3: {"nombre": "Pera", 
-        "descripcion": "Fruta fresca pero se pudre rápido", 
-        "cantidad": 30, 
-        "precio": 3.5, 
+    3: {"nombre": "Pera",
+        "descripcion": "Fruta fresca pero se pudre rápido",
+        "cantidad": 30,
+        "precio": 3.5,
         "categoria": "Frutas"},
-    4: {"nombre": "Pomelo", 
-        "descripcion": "Fruta ácida pero corta la sed", 
-        "cantidad": 50, 
-        "precio": 0.5, 
+    4: {"nombre": "Pomelo",
+        "descripcion": "Fruta ácida pero corta la sed",
+        "cantidad": 50,
+        "precio": 0.5,
         "categoria": "Frutas"},
-    5: {"nombre": "Vigilante", 
-        "descripcion": "Factura con dulce de membrillo", 
-        "cantidad": 20, 
-        "precio": 30, 
+    5: {"nombre": "Vigilante",
+        "descripcion": "Factura con dulce de membrillo",
+        "cantidad": 20,
+        "precio": 30,
         "categoria": "Panadería"},
-    6: {"nombre": "Bola de Fraile", 
-        "descripcion": "Factura redonda rellena de dulce de leche", 
-        "cantidad": 40, 
-        "precio": 50, 
+    6: {"nombre": "Bola de Fraile",
+        "descripcion": "Factura redonda rellena de dulce de leche",
+        "cantidad": 40,
+        "precio": 50,
         "categoria": "Panadería"},
-    7: {"nombre": "Churro", 
-        "descripcion": "Factura con relleno de dulce de leche y baño de chocolate", 
-        "cantidad": 40, 
-        "precio": 30.50, 
+    7: {"nombre": "Churro",
+        "descripcion": "Factura con relleno de dulce de leche y baño de chocolate",
+        "cantidad": 40,
+        "precio": 30.50,
         "categoria": "Panadería"}
 }
 
@@ -92,19 +92,19 @@ def formatear_titulo(texto):
         else:
             resultado.append(palabra.capitalize())
     return " ".join(resultado)
-    
+
 def registrar_producto():
     global codigo_actual
     print("***Registrar producto***\n")
     nombre_producto = formatear_titulo(pedir_texto_valido("Ingrese el nombre del producto: "))
-    
+
     # Verificar si el producto ya está en el inventario por nombre
     producto_existente = False
     for datos in inventario.values():
         if datos["nombre"].lower() == nombre_producto.lower():
             producto_existente = True
             break
-    
+
     if producto_existente:
         print("ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK")
         print()
@@ -117,23 +117,23 @@ def registrar_producto():
         precio = pedir_float("Ingrese el precio del producto: ")
         while not (0 < precio <= PRECIO_MAXIMO):
             print(f"EL PRECIO DEBE SER MAYOR A CERO Y NO SUPERAR {PRECIO_MAXIMO}. Reingrese el precio")
-            precio = pedir_float("Ingrese nuevamente el precio del producto: ")        
+            precio = pedir_float("Ingrese nuevamente el precio del producto: ")
         categoria = formatear_titulo(pedir_texto_valido("Ingrese la categoría: "))
-        
+
         # Agregar el producto al inventario
         inventario[codigo_actual] = {
             "nombre" : nombre_producto,
-            "descripcion": descripcion, 
-            "cantidad": cantidad, 
-            "precio": precio, 
+            "descripcion": descripcion,
+            "cantidad": cantidad,
+            "precio": precio,
             "categoria": categoria}
-    
+
         print(f"Producto {nombre_producto} registrado exitosamente con el código {codigo_actual}")
         # Incrementar el código para el siguiente producto
         codigo_actual += 1
         print()
-    
-def mostrar_productos(): 
+
+def mostrar_productos():
     print()
     print("*** Mostrar productos ***\n")
     if not inventario: #verificando si el inventario esta vacio
@@ -147,8 +147,8 @@ def mostrar_productos():
             print(f"Precio: {datos['precio']:.2f}")
             print(f"Categoría: {datos['categoria']}")
             print("-" * 30)
-    
-    
+
+
 def actualizar_producto():
     print()
     print("*** Actualizar Producto ***\n")
@@ -168,7 +168,7 @@ def actualizar_producto():
     else:
         print("Producto no encontrado.")
         print()
-     
+
 def eliminar_producto():
     print()
     print("*** Eliminar producto ***\n")
@@ -219,7 +219,7 @@ def reporte_bajo_stock():
             print("Nombre:", datos['nombre'])
             print("Cantidad:", datos['cantidad'])
             print()
-            
+
     if not productos_bajo_stock:
         print("No hay productos con bajo stock.")
         print()
@@ -247,7 +247,7 @@ def main():
         else:
             print("Opción inválida. Intente nuevamente.")
 
-# Para que el programa solo arranque si lo ejecuta directamente. 
+# Para que el programa solo arranque si lo ejecuta directamente.
 # Si alguien importa el archivo para reutilizar las funciones, el menú no se dispara solo
 if __name__ == "__main__":
     main()
