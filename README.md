@@ -4,7 +4,7 @@ Primer proyecto que hice en Python, del curso *Programación inicial con Python*
 
 Lo retomé en 2026 para revisarlo, corregirlo y documentarlo. El historial de commits muestra cada cambio.
 
-Certificación (emitida el 17/01/2025, vigente hasta el 17/01/2027): [Programación inicial con Python](https://openbadgefactory.com/v1/assertion/b609e934a7f63fe606a4d2ab2ae1f5e5bf29d1bf.html) · [PDF](docs/certificado/insignia-programacion-inicial-python.pdf) · [verificación del 08/12/2026](docs/certificado/verificacion-2026-12-08.png)
+Certificación (emitida el 17/01/2025, con vencimiento el 17/01/2027): [Programación inicial con Python](https://openbadgefactory.com/v1/assertion/b609e934a7f63fe606a4d2ab2ae1f5e5bf29d1bf.html) · [PDF](docs/certificado/insignia-programacion-inicial-python.pdf) · [verificación del 08/12/2026](docs/certificado/verificacion-2026-12-08.png)
 
 ## Funcionalidades
 - Registrar, mostrar, actualizar, eliminar y buscar productos
