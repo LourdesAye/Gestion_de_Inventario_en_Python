@@ -1,6 +1,8 @@
 import math
 
 PRECIO_MAXIMO = 1_000_000
+# Conectores que formatear_titulo deja en minúscula (salvo al inicio)
+PALABRAS_MENORES = {"de", "del", "la", "las", "el", "los", "y", "con", "en", "a", "al", "para"}
 
 #diccionario
 inventario = {
@@ -80,8 +82,6 @@ def pedir_texto_valido(mensaje):
         if len(texto) >= 3 and any(caracter.isalpha() for caracter in texto):
             return texto
         print("Debe ingresar al menos 3 caracteres e incluir al menos una letra (ejemplo: uva). Inténtelo de nuevo.")
-
-PALABRAS_MENORES = {"de", "del", "la", "las", "el", "los", "y", "con", "en", "a", "al", "para"}
 
 def formatear_titulo(texto):
     palabras = texto.lower().split()
