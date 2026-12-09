@@ -30,6 +30,7 @@ python src/TPI_final.py
 - Los precios se muestran con dos decimales.
 - Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
 - Nombre y categoría se guardan con mayúscula inicial en cada palabra, salvo conectores como "de" o "y" (por ejemplo, `Bola de Fraile`).
+- La descripción se guarda con mayúscula solo en la primera letra (el resto del texto pasa a minúscula).
 
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
