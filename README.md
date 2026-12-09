@@ -72,6 +72,9 @@ Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se ace
 
 Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
+## Convención de commits
+Desde la revisión de 2026, los commits siguen el formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`). Los commits anteriores a esa revisión no usan este formato.
+
 ## Demo
 - [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU)
 - [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g)
