@@ -78,9 +78,9 @@ Las limitaciones que dejé afuera por el alcance del proyecto están documentada
 Desde la revisión de 2026, los commits siguen el formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`). Los commits anteriores a esa revisión no usan este formato.
 
 ## Demo
-- [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU)
-- [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g)
-- [Prueba de formato, rango y precios inválidos (nan, inf) (1:03 min)](https://youtu.be/wkBkuNktnps)
+- [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU): uso normal, sin entradas inválidas
+- [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g): versión de la primera ronda
+- [Prueba de formato, rango y precios inválidos (nan, inf) (1:03 min)](https://youtu.be/wkBkuNktnps): versión de la segunda ronda
 - [Prueba escrita: formato de nombres y detección de duplicados](docs/pruebas-formato-nombres.md)
 
 ## Qué aprendí
