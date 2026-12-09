@@ -45,7 +45,7 @@ python src/TPI_final.py
 - Permitir actualizar también nombre, descripción, precio y categoría.
 
 ## Proceso de mejora (2026)
-Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas y un ajuste posterior.
+Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas, un ajuste posterior y una revisión final.
 
 **Primera ronda.** Me señaló, entre otras cosas:
 - Un contador que se incrementaba antes de mostrarse, por lo que se informaba el código equivocado al registrar un producto.
@@ -69,6 +69,8 @@ También las corregí. Grabé un video que verifica las correcciones de validaci
 Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se aceptaba aunque no tiene sentido, y agregué un tope de 1.000.000.
 
 **Ajuste posterior.** `.title()` ponía en mayúscula los conectores (`Bola De Fraile`). Lo reemplacé por una función propia, `formatear_titulo`, y dejé la prueba escrita en [docs/pruebas-formato-nombres.md](docs/pruebas-formato-nombres.md).
+
+**Revisión final.** Pedí una última revisión de coherencia entre el repositorio, los videos y mi perfil de LinkedIn. Con ella reformulé la fecha de la certificación como vencimiento, documenté la regla de formato de la descripción y dos limitaciones de formato que faltaban, agrupé las constantes al inicio del código y enlacé los videos entre sí para indicar cuál es la versión más reciente de las pruebas.
 
 Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
