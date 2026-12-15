@@ -4,8 +4,8 @@
 |---|---|
 | **Proyecto** | `src/TPI_final.py` |
 | **Funcionalidades bajo prueba** | Registrar Producto - ingreso de cantidad y precio usando guiones bajos y valores límite - nombres de productos duplicados con tildes - descripción de producto con menos de tres caracteres y sin letras - nombre, descripción y categoría del producto mezclando mayúsculas y minúsculas |
-| **Versión probada** | Commit `5023627` (*docs: aclara a qué versión del programa corresponde cada video*), rama `main` |
-| **Fecha de ejecución** | 9 de Diciembre de 2026 |
+| **Versión probada** | Commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
+| **Fecha de ejecución** | 15 de Diciembre de 2026 |
 | **Responsable** | Lourdes ([@LourdesAye](https://github.com/LourdesAye)) |
 | **Tipo de prueba** | Manual y funcional |
 
@@ -28,7 +28,11 @@ Verificar de forma manual cómo se comporta el registro de productos en estos ca
 | Control de versiones | Git 2.51.0.windows.1 (comandos `git` ejecutados desde la misma terminal de PowerShell) |
 | Python | 3.13.3 |
 
-## Casos probados
+## Casos probados inicialmente
+
+| **Versión probada** | Commit `5023627` (*docs: aclara a qué versión del programa corresponde cada video*), rama `main` |
+| **Fecha de ejecución** | 9 de Diciembre de 2026 |
+
 
 | # | Opción | Entrada | Resultado esperado | Resultado obtenido | Estado |
 |---|--------|---------|--------------------|--------------------|--------|
@@ -53,7 +57,10 @@ Leyenda:
 
 *Resultado esperado: lo que el programa debería hacer según sus reglas y desde el punto de vista del usuario. No siempre coincide con lo que ya se sabía que iba a pasar.*
 
-## Hallazgos
+## Hallazgos iniciales
+
+| **Versión probada** | Commit `5023627` (*docs: aclara a qué versión del programa corresponde cada video*), rama `main` |
+| **Fecha de ejecución** | 9 de Diciembre de 2026 |
 
 | ID | Descripción | Casos | Decisión |
 |---|---|---|---|
@@ -61,7 +68,7 @@ Leyenda:
 | OBS-02 | Python acepta guiones bajos dentro de los números: `1_000` se interpreta como 1000 y `1_00` como 100 (los guiones bajos se ignoran). Es el comportamiento de `int()` y `float()`, no un error de cálculo, pero el programa no lo rechaza: quien escribe `1_00` pensando en 1,00 termina con 100. | 5, 6 y 11 | Se documenta como limitación en el README; sin cambio de código |
 | OBS-03 | La comparación de nombres duplicados ignora las mayúsculas pero no las tildes: `Bananá`, `Banana` y `Bánaná` se registran como productos distintos. | 8 y 12 | Se documenta como limitación en el README; sin cambio de código |
 
-## Salida de consola
+## Salida de consola de los casos iniciales
 
 Copiada de la ejecución. Quité los menús repetidos y, en los listados, los productos de ejemplo 1 a 7 (marcados con `[...]`); el resto está sin cambios.
 
@@ -147,12 +154,195 @@ Categoría: Fruta
 ------------------------------
 
 ```
+## Correcciones
+- El 15 de diciembre del 2026 se implemnetó corrección para que el sistema rechace guiones bajos en números ingresados
 
+### Casos probados
+
+| **Versión probada** | Commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
+| **Fecha de ejecución** | 15 de Diciembre de 2026 |
+
+
+| # | Opción | Entrada | Resultado esperado | Resultado obtenido | Estado |
+|---|--------|---------|--------------------|--------------------|--------|
+| 14 | Registrar Producto | `cantidad`: 1_000 | Se rechaza con un mensaje por consola : " Debe ingresar un número entero. Intente nuevamente. " y solicita reingreso | Rechazado, solicita reingreso | ✅ |
+| 15 | Registrar Producto | `cantidad`: 1_00 | Se rechaza con un mensaje por consola : " Debe ingresar un número entero. Intente nuevamente. " y solicita reingreso | Rechazado, solicita reingreso | ✅ |
+| 16 | Registrar Producto | `precio`: 1_00 | Se rechaza con un mensaje por consola : " Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente. " y solicita reingreso | Rechazado, solicita reingreso | ✅ |
+| 17 | Registrar Producto | `precio`: 1_000 | Se rechaza con un mensaje por consola : " Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente. " y solicita reingreso | Rechazado, solicita reingreso | ✅ |
+
+Leyenda: 
+- ✅ coincide con lo esperado · 
+- ⚠️ observación (distinto de lo deseado, documentado como limitación) · 
+- ❌ falló.
+
+*Resultado esperado: lo que el programa debería hacer según sus reglas y desde el punto de vista del usuario. No siempre coincide con lo que ya se sabía que iba a pasar.*
+
+### Salida de consola de los casos
+
+Copiada de la ejecución. Quité los menús repetidos; el resto está sin cambios.
+
+```text
+Menú de Gestión de Inventario:
+1. Registrar producto
+2. Mostrar productos
+3. Actualizar producto
+4. Eliminar producto
+5. Buscar producto
+6. Reporte de Bajo Stock
+7. Salir
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Banana
+Ingrese la descripción del producto: Fruta proveniente de Salta
+Ingrese la cantidad: 1_000
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 1_00
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 0
+Ingrese el precio del producto: 1_00
+Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.
+Ingrese el precio del producto: 1_000
+Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.
+Ingrese el precio del producto: 1,000
+Ingrese la categoría: Fruta
+Producto Banana registrado exitosamente con el código 8
+
+[menú]
+
+Seleccione una opción: 5
+
+*** Buscar producto ***
+
+Ingrese el código del producto a buscar: 8
+
+Nombre: Banana
+Descripción: Fruta proveniente de salta
+Cantidad: 0
+Precio: 1.00
+Categoría: Fruta
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Cerezas
+Ingrese la descripción del producto: Frutos rojos muy demandados
+Ingrese la cantidad: 1_000_000
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 4,9
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 500
+Ingrese el precio del producto: 1_000_000
+Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.
+Ingrese el precio del producto: 1000000
+Ingrese la categoría: Fruta
+Producto Cerezas registrado exitosamente con el código 9
+
+[menú]
+
+Seleccione una opción: 5
+
+*** Buscar producto ***
+
+Ingrese el código del producto a buscar: 9
+
+Nombre: Cerezas
+Descripción: Frutos rojos muy demandados
+Cantidad: 500
+Precio: 1000000.00
+Categoría: Fruta
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Naranja
+ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
+
+[menú]
+
+Seleccione una opción: Pomelo
+Debe ingresar un número entero. Intente nuevamente.
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Pomelo
+ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Zapallito
+Ingrese la descripción del producto: Muy solicitado en invierno
+Ingrese la cantidad: 400
+Ingrese el precio del producto: 4567,987
+Ingrese la categoría: Verdura
+Producto Zapallito registrado exitosamente con el código 10
+
+[menú]
+
+Seleccione una opción: 5
+
+*** Buscar producto ***
+
+Ingrese el código del producto a buscar: 10
+
+Nombre: Zapallito
+Descripción: Muy solicitado en invierno
+Cantidad: 400
+Precio: 4567.99
+Categoría: Verdura
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: Cebolla
+Ingrese la descripción del producto: Verdura para salsa, ensaladas, pizza, multiuso
+Ingrese la cantidad: inf
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 1e99
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: 1e999
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese la cantidad: -9
+LA CANTIDAD NO PUEDE SER NEGATIVA. Reingrese la cantidad
+Ingrese nuevamente la cantidad: 0_0
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese nuevamente la cantidad: 0.0
+Debe ingresar un número entero. Intente nuevamente.
+Ingrese nuevamente la cantidad: 890
+Ingrese el precio del producto: 78,99999
+Ingrese la categoría: Verdura
+Producto Cebolla registrado exitosamente con el código 11
+
+[menú]
+
+Seleccione una opción: 5
+
+*** Buscar producto ***
+
+Ingrese el código del producto a buscar: 11
+
+Nombre: Cebolla
+Descripción: Verdura para salsa, ensaladas, pizza, multiuso
+Cantidad: 890
+Precio: 79.00
+Categoría: Verdura
+
+```
 ## Qué muestra y qué no
 
 - Confirma tres comportamientos que son limitaciones del programa:
   - La descripción solo conserva la mayúscula inicial y pasa el resto a minúscula: `SaLTa` se guarda como `salta` (caso 4, OBS-01).
-  - Los guiones bajos dentro de los números se aceptan: `1_000` se interpreta como 1000 y `1_00` como 100 (casos 5, 6 y 11, OBS-02). Es el comportamiento de `int()` y `float()` de Python.
+  - Los guiones bajos dentro de los números no se aceptan: `1_000` y `1_00` se reachazan, solicitando al usuario ingresar un valor válido.
   - Los nombres duplicados se comparan sin distinguir mayúsculas pero sí tildes: `Bananá`, `Banana` y `Bánaná` se registraron como tres productos distintos (casos 1, 8 y 12, OBS-03).
 - Confirma dos valores límite: el precio de exactamente 1.000.000 se acepta (caso 11) y la cantidad 0 también (caso 10).
 - Confirma que el nombre, la descripción y la categoría se guardan con el formato esperado cuando se ingresan mezclando mayúsculas y minúsculas (casos 1, 7 y 9).
