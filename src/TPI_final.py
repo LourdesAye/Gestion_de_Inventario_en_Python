@@ -57,20 +57,28 @@ def mostrar_menu():
     print("7. Salir")
 
 def pedir_entero(mensaje):
-    while True:
+    """Pide un número entero por consola y repite el pedido hasta que sea válido."""
+    while True:  # Se repite hasta que el usuario ingrese un dato válido
         try:
-            return int(pedir_texto(mensaje))
-        except ValueError:
+            texto = pedir_texto(mensaje)  # Lo que escribió el usuario (input siempre devuelve str)
+            if "_" in texto:  # int() acepta guiones bajos (1_000 = 1000); acá se rechazan
+                raise ValueError  # Mismo error que lanzaría int(), para ir al except
+            return int(texto)  # Convierte a entero y sale de la función con ese valor
+        except ValueError:  # El texto no es un entero válido (letras, decimales, guion bajo)
             print("Debe ingresar un número entero. Intente nuevamente.")
 
 def pedir_float(mensaje):
-    while True:
+    """Pide un número decimal (con punto o coma) y repite el pedido hasta que sea válido."""
+    while True:  # Se repite hasta que el usuario ingrese un dato válido
         try:
-            valor = float(pedir_texto(mensaje).replace(",", "."))
-            if not math.isfinite(valor):
-                raise ValueError
-            return valor
-        except ValueError:
+            texto = pedir_texto(mensaje)  # Lo que escribió el usuario (input siempre devuelve str)
+            if "_" in texto:  # float() acepta guiones bajos (1_00 = 100); acá se rechazan
+                raise ValueError  # Mismo error que lanzaría float(), para ir al except
+            valor = float(texto.replace(",", "."))  # Acepta coma decimal: "3,5" pasa a "3.5"
+            if not math.isfinite(valor):  # Rechaza nan, inf y números enormes como 1e999
+                raise ValueError  # Mismo error, para ir al except
+            return valor  # Número válido: sale de la función con ese valor
+        except ValueError:  # El texto no es un número válido o tiene un guion bajo
             print("Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.")
 
 def pedir_texto(mensaje):
@@ -147,7 +155,6 @@ def mostrar_productos():
             print(f"Precio: {datos['precio']:.2f}")
             print(f"Categoría: {datos['categoria']}")
             print("-" * 30)
-
 
 def actualizar_producto():
     print()
