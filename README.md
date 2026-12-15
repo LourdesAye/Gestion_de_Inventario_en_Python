@@ -31,6 +31,7 @@ python src/TPI_final.py
 - Los precios se ingresan con punto o con coma decimal (`3.5` o `3,5`).
 - Nombre y categoría se guardan con mayúscula inicial en cada palabra, salvo conectores como "de" o "y" (por ejemplo, `Bola de Fraile`).
 - La descripción se guarda con mayúscula solo en la primera letra (el resto del texto pasa a minúscula).
+- Los números no admiten guiones bajos (`1_00` o `1_000` se rechazan).
 
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
@@ -39,8 +40,7 @@ python src/TPI_final.py
 - Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
 - La descripción se guarda con `.capitalize()`, que pasa a minúscula el resto del texto: una sigla como `ADN` se guarda como `Adn`.
 - En nombres y categorías, las palabras con guion o apóstrofo solo llevan mayúscula en la primera parte: `coca-cola` se guarda como `Coca-cola`.
-- Python acepta guiones bajos dentro de los números: `1_000` se interpreta como 1000 y `1_00` como 100 (ver [docs/pruebas-guiones-bajos-y-tildes.md](docs/pruebas-guiones-bajos-y-tildes.md)).
-- Los nombres duplicados se comparan sin distinguir mayúsculas pero sí tildes: `Banana`, `Bananá` y `Bánaná` se registran como productos distintos.
+- Los nombres duplicados se comparan sin distinguir mayúsculas pero sí tildes: `Banana`, `Bananá` y `Bánaná` se registran como productos distintos (ver [docs/pruebas-guiones-bajos-y-tildes.md](docs/pruebas-guiones-bajos-y-tildes.md)).
 
 ## Posibles mejoras
 - Persistencia de datos: guardar el inventario en un archivo (JSON) o en una base de datos (SQLite) para que no se pierda al cerrar el programa.
