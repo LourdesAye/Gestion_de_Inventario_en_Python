@@ -5,7 +5,8 @@
 | **Proyecto** | `src/TPI_final.py` |
 | **Funcionalidades bajo prueba** | Registrar Producto - ingreso de cantidad y precio usando guiones bajos y valores límite - nombres de productos duplicados con tildes - descripción de producto con menos de tres caracteres y sin letras - nombre, descripción y categoría del producto mezclando mayúsculas y minúsculas |
 | **Primera ejecución** | 9 de diciembre de 2026, commit `5023627` (*docs: aclara a qué versión del programa corresponde cada video*), rama `main` |
-| **Repetición tras la corrección** | 15 de diciembre de 2026, commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
+| **Primer repetición tras la corrección de guiones bajos** | 15 de diciembre de 2026, commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
+| **Segunda repetición tras la corrección de tildes** | 16 de diciembre de 2026, commit `47b7615` (*fix: detecta nombres duplicados aunque incluyan tildes*), rama `main` |
 | **Responsable** | Lourdes ([@LourdesAye](https://github.com/LourdesAye)) |
 | **Tipo de prueba** | Manual y funcional |
 
@@ -15,7 +16,7 @@ Verificar de forma manual cómo se comporta el registro de productos en estos ca
 
 - Números escritos con guiones bajos (`1_000` como cantidad y `1_00` como precio).
 - Valores límite: precio máximo (`1_000_000`), cantidad `0` y precio `0`.
-- Nombres duplicados que solo se diferencian en las tildes (`Bananá`, `Banana` y `Bánaná`).
+- Nombres duplicados que se diferencian en las tildes (`Bananá`, `Banana` y `Bánaná`).
 - Formato al ingresar texto mezclando mayúsculas y minúsculas: nombre y categoría de una sola palabra deben quedar con mayúscula solo en la primera letra, y la descripción debe quedar con mayúscula solo en la primera letra del texto.
 - Descripciones de menos de 3 caracteres o sin letras, que deben rechazarse.
 - Repetir los casos de guiones bajos después de corregir el código y comprobar que las demás validaciones numéricas siguen funcionando.
@@ -31,7 +32,7 @@ Verificar de forma manual cómo se comporta el registro de productos en estos ca
 
 ## Casos probados inicialmente
 
-**Versión probada:** commit `5023627`, 9 de diciembre de 2026 (antes de la corrección).
+**Versión probada:** commit `5023627`, 9 de diciembre de 2026 (antes de las correcciones).
 
 | # | Opción | Entrada | Resultado esperado | Resultado obtenido | Estado |
 |---|--------|---------|--------------------|--------------------|--------|
@@ -54,15 +55,13 @@ Leyenda:
 - ⚠️ observación (distinto de lo deseado, documentado como limitación) · 
 - ❌ falló.
 
-*Resultado esperado: lo que el programa debería hacer según sus reglas y desde el punto de vista del usuario. No siempre coincide con lo que ya se sabía que iba a pasar.*
-
 ## Hallazgos iniciales
 
 | ID | Descripción | Casos | Decisión |
 |---|---|---|---|
 | OBS-01 | La descripción se guarda con `.capitalize()`: solo la primera letra queda en mayúscula y el resto pasa a minúscula. Los nombres propios o siglas dentro del texto se modifican (`SaLTa` se guarda como `salta`; una sigla como `ADN` se guardaría como `Adn`). | 4 | Se documenta como limitación en el README; sin cambio de código |
 | OBS-02 | Python acepta guiones bajos dentro de los números: `1_000` se interpreta como 1000 y `1_00` como 100 (los guiones bajos se ignoran). Es el comportamiento de `int()` y `float()`, no un error de cálculo, pero el programa no lo rechaza: quien escribe `1_00` pensando en 1,00 termina con 100. | 5, 6 y 11 | Corregido el 15/12/2026 en el commit `cd42557`: `pedir_entero` y `pedir_float` rechazan los textos con guion bajo. Verificado en los casos 14 a 20 (ver «Correcciones»). |
-| OBS-03 | La comparación de nombres duplicados ignora las mayúsculas pero no las tildes: `Bananá`, `Banana` y `Bánaná` se registran como productos distintos. | 8 y 12 | Se documenta como limitación en el README; sin cambio de código |
+| OBS-03 | La comparación de nombres duplicados ignora las mayúsculas pero no las tildes: `Bananá`, `Banana` y `Bánaná` se registran como productos distintos. | 8 y 12 | Corregido el 16/12/2026 en el commit `47b7615`: `normalizar` permite comparar los textos sin considerar tildes. Verificado en los casos 27 a 29 (ver «Correcciones»). |
 
 ## Salida de consola de los casos iniciales
 
@@ -155,6 +154,8 @@ Categoría: Fruta
 
 El 15 de diciembre de 2026 corregí OBS-02: `pedir_entero` y `pedir_float` ahora rechazan cualquier texto que contenga un guion bajo (commit `cd42557`). Repetí los casos 5, 6 y 11 y probé además que las demás validaciones numéricas no se rompieran.
 
+El 16 de diciembre de 2026 corregí OBS-03: `normalizar` ahora permite que se comparen nombres de productos duplicados ignorando las tildes (commit `47b7615`). Repetí los casos 1, 8 y 12. 
+
 ### Casos probados
 
 **Versión probada:** commit `cd42557`, 15 de diciembre de 2026.
@@ -175,8 +176,17 @@ El 15 de diciembre de 2026 corregí OBS-02: `pedir_entero` y `pedir_float` ahora
 | 25 | Registrar producto | Nombre: `Naranja` y `Pomelo` (ya existen) | Se rechazan con el mensaje «ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK» y se vuelve al menú | Rechazados, se vuelve al menú | ✅ |
 | 26 | Menú | Opción: `Pomelo` | Se rechaza con el mensaje «Debe ingresar un número entero. Intente nuevamente.» | Rechazada, solicita reingreso | ✅ |
 
+**Versión probada:** commit `47b7615`, 16 de diciembre de 2026.
+
+| # | Opción | Entrada | Resultado esperado | Resultado obtenido | Estado |
+|---|--------|---------|--------------------|--------------------|--------|
+| 27 | Registrar producto | Nombre: `BANANÁ` | Se acepta y se guarda como Bananá | Aceptado, guardado como Bananá | ✅ |
+| 28 | Registrar producto | Nombre: `BANANA`(ya existía `Bananá`) | Se rechaza con el mensaje «ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK», se muestra menú para que ingrese un número eligiendo la opción que prefiera | Rechazado, solicita ingreso de opción del menú | ✅ |
+| 29 | Registrar producto | Nombre: `BÁnaná` (ya existía `Bananá`) | Se rechaza con el mensaje «ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK», se muestra menú para que ingrese un número eligiendo la opción que prefiera | Rechazada, solicita ingreso de opción de menú | ✅ |
+
 ### Salida de consola de los casos
 
+#### Casos con guiones bajos
 Copiada de la ejecución. Quité los menús repetidos; el resto está sin cambios.
 
 ```text
@@ -337,14 +347,77 @@ Categoría: Verdura
 
 ```
 
+#### Casos con tildes
+
+Copiada de la ejecución. Quité los menús repetidos; el resto está sin cambios.
+
+```text
+
+Menú de Gestión de Inventario:
+1. Registrar producto
+2. Mostrar productos
+3. Actualizar producto
+4. Eliminar producto
+5. Buscar producto
+6. Reporte de Bajo Stock
+7. Salir
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: BANANÁ
+Ingrese la descripción del producto: Fruta proveniente de Salta
+Ingrese la cantidad: 10
+Ingrese el precio del producto: 3900
+Ingrese la categoría: Frutas
+Producto Bananá registrado exitosamente con el código 8
+
+[menú]
+
+Seleccione una opción: 5
+
+*** Buscar producto ***
+
+Ingrese el código del producto a buscar: 8
+
+Nombre: Bananá
+Descripción: Fruta proveniente de salta
+Cantidad: 10
+Precio: 3900.00
+Categoría: Frutas
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: BANANA
+ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
+
+[menú]
+
+Seleccione una opción: 1
+***Registrar producto***
+
+Ingrese el nombre del producto: BÁnaná
+ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
+
+```
+
 ## Qué muestra y qué no
 
 - Primera ejecución (9/12/2026):
-  - Confirma dos limitaciones que siguen vigentes: la descripción solo conserva la mayúscula inicial (caso 4, OBS-01) y los nombres duplicados se comparan sin distinguir mayúsculas pero sí tildes (casos 8 y 12, OBS-03).
+  - Confirma una limitació vigente: la descripción solo conserva la mayúscula inicial (caso 4, OBS-01)
+  - Mostró que los nombres de productos que se ingresaban por duplicado ignoraban las mayúsculas pero no las tildes (casos 1,8 y 12: se guardaron como productos diferentes `BANANÁ`, `BANANA` y `BÁnaná`).
   - Mostró que los guiones bajos dentro de los números se aceptaban: `1_000` se interpretaba como 1000 y `1_00` como 100 (casos 5, 6 y 11, OBS-02). Es el comportamiento de `int()` y `float()` de Python.
   - Confirma que la cantidad 0 se acepta (caso 10), que nombre, descripción y categoría se guardan con el formato esperado (casos 1, 7 y 9) y que las descripciones sin letras o de menos de 3 caracteres y el precio 0 se rechazan (casos 2, 3 y 13).
+
 - Repetición (15/12/2026), después de corregir OBS-02:
   - Confirma que los guiones bajos se rechazan en cantidad y precio (casos 14 a 19).
   - Confirma que el precio máximo se acepta cuando se escribe sin guiones bajos (caso 20) y que las demás validaciones numéricas siguen funcionando (casos 21 a 26).
   - Muestra que los separadores de miles siguen sin contemplarse: `1,000` se interpreta como 1 (caso 24), una limitación que ya está en el README.
-- Es una prueba manual: no está automatizada. OBS-01 y OBS-03 quedan como limitaciones documentadas, sin cambio de código.
+
+- Repetición (16/12/2026), después de corregir OBS-03:
+  - Muestra que los nombres duplicados se comparan sin distinguir mayúsculas ni tildes (casos 27,28 y 29).
+
+- Es una prueba manual: no está automatizada. OBS-01 queda como limitació documentada, sin cambio de código.
