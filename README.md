@@ -72,7 +72,7 @@ Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se ace
 
 **Ajuste posterior.** `.title()` ponía en mayúscula los conectores (`Bola De Fraile`). Lo reemplacé por una función propia, `formatear_titulo`, y dejé la prueba escrita en [docs/pruebas-formato-nombres.md](docs/pruebas-formato-nombres.md).
 
-**Revisión final.** Pedí una última revisión de coherencia entre el repositorio, los videos y mi perfil de LinkedIn. Con ella reformulé la fecha de la certificación como vencimiento, documenté la regla de formato de la descripción y dos limitaciones de formato que faltaban, agrupé las constantes al inicio del código y enlacé los videos entre sí para indicar cuál es la versión más reciente de las pruebas.
+**Revisión final.** Pedí una última revisión de coherencia entre el repositorio, los videos y mi perfil de LinkedIn. Con ella reformulé la fecha de la certificación como vencimiento, documenté la regla de formato de la descripción y dos limitaciones de formato que faltaban, agrupé las constantes al inicio del código y enlacé los videos entre sí para indicar cuál es la versión más reciente de las pruebas. Además señaló que Python acepta guiones bajos dentro de los números (`1_000`); lo comprobé con una prueba manual y lo corregí en `pedir_entero` y `pedir_float` (ver el [informe de pruebas](docs/pruebas-guiones-bajos-y-tildes.md)).
 
 Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
