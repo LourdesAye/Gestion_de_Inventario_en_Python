@@ -24,7 +24,7 @@ python src/TPI_final.py
 ## Supuestos y reglas de validación
 - La cantidad puede ser 0 (producto registrado sin stock), pero no negativa.
 - El precio debe ser un número finito, mayor a cero y no superior a 1.000.000 (se rechazan nan e inf).
-- Dos productos no pueden tener el mismo nombre (se compara sin distinguir mayúsculas).
+- Dos productos no pueden tener el mismo nombre (se compara sin distinguir mayúsculas ni tildes; la ñ se considera distinta de la n).
 - Nombre, descripción y categoría deben tener al menos 3 caracteres e incluir al menos una letra.
 - Si se ingresa un dato con formato inválido (por ejemplo, letras donde va un número), el programa avisa y vuelve a pedirlo.
 - Los precios se muestran con dos decimales.
@@ -40,7 +40,6 @@ python src/TPI_final.py
 - Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
 - La descripción se guarda con `.capitalize()`, que pasa a minúscula el resto del texto: una sigla como `ADN` se guarda como `Adn`.
 - En nombres y categorías, las palabras con guion o apóstrofo solo llevan mayúscula en la primera parte: `coca-cola` se guarda como `Coca-cola`.
-- Los nombres duplicados se comparan sin distinguir mayúsculas pero sí tildes: `Banana`, `Bananá` y `Bánaná` se registran como productos distintos (ver [docs/pruebas-guiones-bajos-y-tildes.md](docs/pruebas-guiones-bajos-y-tildes.md)).
 
 ## Posibles mejoras
 - Persistencia de datos: guardar el inventario en un archivo (JSON) o en una base de datos (SQLite) para que no se pierda al cerrar el programa.
