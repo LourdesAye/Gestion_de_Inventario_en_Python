@@ -5,7 +5,7 @@ PRECIO_MAXIMO = 1_000_000
 # Conectores que formatear_titulo deja en minúscula (salvo al inicio)
 PALABRAS_MENORES = {"de", "del", "la", "las", "el", "los", "y", "con", "en", "a", "al", "para"}
 
-#diccionario
+# Diccionario con los productos de ejemplo: código -> datos del producto
 inventario = {
     1: {"nombre": "Manzana",
         "descripcion": "Fruta fresca y deliciosa",
@@ -46,7 +46,7 @@ inventario = {
 
 codigo_actual = 8
 
-#funcion de menú interactivo
+# Función del menú interactivo
 def mostrar_menu():
     print("Menú de Gestión de Inventario:")
     print("1. Registrar producto")
@@ -92,9 +92,11 @@ def pedir_float(mensaje):
             print("Debe ingresar un número (por ejemplo: 3.5 o 3,5). Intente nuevamente.")
 
 def pedir_texto(mensaje):
+    """Pide un texto por consola y lo devuelve tal cual lo escribió el usuario."""
     return input(mensaje)
 
 def pedir_texto_valido(mensaje):
+    """Pide un texto de al menos 3 caracteres con al menos una letra; si no, lo vuelve a pedir."""
     while True:
         texto = pedir_texto(mensaje).strip()
         if len(texto) >= 3 and any(caracter.isalpha() for caracter in texto):
@@ -102,6 +104,7 @@ def pedir_texto_valido(mensaje):
         print("Debe ingresar al menos 3 caracteres e incluir al menos una letra (ejemplo: uva). Inténtelo de nuevo.")
 
 def formatear_titulo(texto):
+    """Pone mayúscula inicial en cada palabra, salvo los conectores de PALABRAS_MENORES (excepto al inicio)."""
     palabras = texto.lower().split()
     resultado = []
     for i, palabra in enumerate(palabras):
@@ -154,8 +157,8 @@ def registrar_producto():
 def mostrar_productos():
     print()
     print("*** Mostrar productos ***\n")
-    if not inventario: #verificando si el inventario esta vacio
-        print("El inventario está vacío.") # si esta vacio se muestra mensaje por pantalla
+    if not inventario: # verifica si el inventario está vacío
+        print("El inventario está vacío.") # si está vacío se muestra mensaje por pantalla
     else:
         for codigo, datos in inventario.items(): # devuelve tupla (clave, valor): (código único del producto, diccionario con sus datos)
             print(f"Código: {codigo}")
