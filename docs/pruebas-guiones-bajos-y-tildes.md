@@ -1,6 +1,6 @@
 # Informe de pruebas manuales: guiones bajos en números, valores límite y duplicados con tildes
 
-| | |
+| Campo | Detalle |
 |---|---|
 | **Proyecto** | `src/TPI_final.py` |
 | **Funcionalidades bajo prueba** | Registrar Producto - ingreso de cantidad y precio usando guiones bajos y valores límite - nombres de productos duplicados con tildes - descripción de producto con menos de tres caracteres y sin letras - nombre, descripción y categoría del producto mezclando mayúsculas y minúsculas |
@@ -50,10 +50,11 @@ Verificar de forma manual cómo se comporta el registro de productos en estos ca
 | 12 | Registrar producto | Nombre: `BÁnaná` (ya existía `Bananá` y `Banana`) | Se rechaza con el mensaje «ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK», se muestra menú para que ingrese un número eligiendo la opción que prefiera | Aceptado, guardado como producto distinto (`Bánaná`), código 10 | ⚠️ OBS-03 |
 | 13 | Registrar producto | Precio: `0` | Se rechaza con el mensaje «EL PRECIO DEBE SER MAYOR A CERO Y NO SUPERAR 1000000. Reingrese el precio» y solicita reingreso | Rechazado, solicita reingreso | ✅ |
 
-Leyenda: 
-- ✅ coincide con lo esperado · 
-- ⚠️ observación (distinto de lo deseado, documentado como limitación) · 
-- ❌ falló.
+Leyenda:
+
+- ✅ coincide con lo esperado
+- ⚠️ observación (distinto de lo deseado, documentado como limitación)
+- ❌ falló
 
 ## Hallazgos iniciales
 

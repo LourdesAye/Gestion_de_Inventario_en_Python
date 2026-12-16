@@ -1,6 +1,6 @@
 # Informe de pruebas manuales: formato de nombres, categorías y detección de duplicados
 
-| | |
+| Campo | Detalle |
 |---|---|
 | **Proyecto** | `src/TPI_final.py` |
 | **Funcionalidades bajo prueba** | Registrar producto: detección de nombres duplicados, formato de nombre, descripción y categoría, y visualización del precio |
