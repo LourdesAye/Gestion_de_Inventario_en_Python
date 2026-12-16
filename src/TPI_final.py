@@ -1,4 +1,5 @@
 import math
+import unicodedata
 
 PRECIO_MAXIMO = 1_000_000
 # Conectores que formatear_titulo deja en minúscula (salvo al inicio)
@@ -56,6 +57,15 @@ def mostrar_menu():
     print("6. Reporte de Bajo Stock")
     print("7. Salir")
 
+def normalizar(texto):
+    """Pasa a minúsculas y quita tildes y diéresis, conservando la 'ñ'."""
+    # Separa letras con tilde o diéresis en letra base + marca combinante (NFD).
+    descompuesto = unicodedata.normalize("NFD", texto.lower())
+    # 'Mn' = marca no espaciada (signos que se combinan sobre otra letra); '\u0303' es la virgulilla de 'ñ'.
+    return "".join(
+        c for c in descompuesto if c == "\u0303" or unicodedata.category(c) != "Mn"
+    )
+
 def pedir_entero(mensaje):
     """Pide un número entero por consola y repite el pedido hasta que sea válido."""
     while True:  # Se repite hasta que el usuario ingrese un dato válido
@@ -109,7 +119,7 @@ def registrar_producto():
     # Verificar si el producto ya está en el inventario por nombre
     producto_existente = False
     for datos in inventario.values():
-        if datos["nombre"].lower() == nombre_producto.lower():
+        if normalizar(datos["nombre"]) == normalizar(nombre_producto):
             producto_existente = True
             break
 
