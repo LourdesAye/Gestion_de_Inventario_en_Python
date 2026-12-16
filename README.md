@@ -12,7 +12,7 @@ Certificación (emitida el 17/01/2025, con vencimiento el 17/01/2027): [Programa
 - Reporte de productos con bajo stock
 
 ## Conceptos aplicados
-Diccionarios anidados, funciones, bucles, condicionales, f-strings, manejo de errores con `try/except` y validación de entradas.
+Diccionarios anidados, funciones, bucles, condicionales, f-strings, manejo de errores con `try/except`, validación de entradas y normalización de texto con `unicodedata`.
 
 ## Cómo ejecutarlo
 Probado con Python 3.13.
@@ -35,7 +35,7 @@ python src/TPI_final.py
 
 ## Limitaciones
 - Los datos viven en memoria con productos de ejemplo: al cerrar el programa no se guardan.
-- No se contemplan separadores de miles: `1.500,50` se rechaza y `1.500` se interpreta como 1,5. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
+- No se contemplan separadores de miles: `1.500,50` se rechaza, `1.500` se interpreta como 1,5 y `1,000` como 1. Los precios de mil o más se deben ingresar sin separador (por ejemplo, `1500`).
 - Solo se valida el formato de los textos, no su sentido: un nombre como `abc` es aceptado.
 - Los precios con más de dos decimales se aceptan y se guardan completos: solo se redondean al mostrarlos (`750.56789` se muestra como `750.57`). La cantidad no tiene límite superior.
 - La descripción se guarda con `.capitalize()`, que pasa a minúscula el resto del texto: una sigla como `ADN` se guarda como `Adn`.
@@ -46,44 +46,32 @@ python src/TPI_final.py
 - Permitir actualizar también nombre, descripción, precio y categoría.
 
 ## Proceso de mejora (2026)
-Mientras armaba mi portfolio, volví a este proyecto y le pedí a una IA (Claude) que lo revisara, usando Repomix para convertir el repositorio en un único archivo legible. Lo hice en dos rondas, un ajuste posterior y una revisión final.
+Mientras armaba mi portfolio volví a este proyecto para revisarlo y documentarlo. Usé Claude (IA) como revisor, con Repomix para convertir el repositorio en un único archivo legible, y lo hice en varias rondas. Cada punto lo revisé yo: verifiqué que entendía el motivo, lo corregí y probé el programa con entradas inválidas. Cada cambio está en el historial de commits.
 
-**Primera ronda.** Me señaló, entre otras cosas:
+**Lo que señaló la revisión:**
 - Un contador que se incrementaba antes de mostrarse, por lo que se informaba el código equivocado al registrar un producto.
 - Comillas dobles dentro de un f-string, que solo funciona desde Python 3.12.
-- Typos y un texto que no correspondía al ejercicio.
-- Entradas inválidas (letras en vez de números) que cortaban el programa.
-- Que convenía aceptar coma y punto como separador decimal.
-- Que el menú estaba suelto al final del archivo, en vez de dentro de una función `main()`.
+- Entradas inválidas (letras en vez de números) que cortaban el programa, y que convenía aceptar coma y punto decimal.
+- `inf` aceptado como precio, y criterio inconsistente de mayúsculas entre nombre, descripción y categoría.
+- Python acepta guiones bajos dentro de los números (`1_000`); lo comprobé con una prueba manual y lo corregí en `pedir_entero` y `pedir_float`.
 
-Corregí cada punto, verifiqué que entendía el motivo y probé el programa con entradas absurdas, lo que me llevó a reforzar la validación de textos. Por mi cuenta detecté además que al registrar un producto se aceptaban cantidades y precios negativos, y agregué esas validaciones.
+**Lo que encontré probando por mi cuenta:**
+- Cantidades y precios negativos que se aceptaban.
+- Un precio como `1e99` que se aceptaba aunque no tiene sentido: agregué un tope de 1.000.000.
+- `.title()` ponía en mayúscula los conectores (`Bola De Fraile`): lo reemplacé por una función propia, `formatear_titulo`.
+- Nombres con y sin tildes (`Bananá` y `Banana`) que se registraban como productos distintos: ahora la comparación ignora mayúsculas y tildes (función `normalizar`).
 
-**Segunda ronda.** Volví a pedir una revisión y marcó:
-- `inf` se aceptaba como precio: mi comentario decía que la validación cubría `nan` e `inf`, pero solo cubría `nan`. Ahora `pedir_float` rechaza ambos con `math.isfinite`.
-- Un type hint suelto en `pedir_texto` que contradecía lo que decía este README.
-- Criterio inconsistente de mayúsculas entre nombre, descripción y categoría.
-- Precios mostrados sin formato fijo (`1` y `30.5` en vez de `1.00` y `30.50`).
-- Un comentario con typo.
-
-También las corregí. Grabé un video que verifica las correcciones de validación y de formato de precio.
-
-Por mi cuenta, al probar el programa, encontré que un precio como `1e99` se aceptaba aunque no tiene sentido, y agregué un tope de 1.000.000.
-
-**Ajuste posterior.** `.title()` ponía en mayúscula los conectores (`Bola De Fraile`). Lo reemplacé por una función propia, `formatear_titulo`, y dejé la prueba escrita en [docs/pruebas-formato-nombres.md](docs/pruebas-formato-nombres.md).
-
-**Revisión final.** Pedí una última revisión de coherencia entre el repositorio, los videos y mi perfil de LinkedIn. Con ella reformulé la fecha de la certificación como vencimiento, documenté la regla de formato de la descripción y dos limitaciones de formato que faltaban, agrupé las constantes al inicio del código y enlacé los videos entre sí para indicar cuál es la versión más reciente de las pruebas. Además señaló que Python acepta guiones bajos dentro de los números (`1_000`); lo comprobé con una prueba manual y lo corregí en `pedir_entero` y `pedir_float` (ver el [informe de pruebas](docs/pruebas-guiones-bajos-y-tildes.md)).
-
-Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
+Las pruebas están documentadas en los informes de la sección siguiente. Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
 ## Convención de commits
 Desde la revisión de 2026, los commits siguen el formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`). Los commits anteriores a esa revisión no usan este formato.
 
-## Demo
+## Demo y pruebas
 - [Demo (1:34 min)](https://youtu.be/qvxYILWJZYU): uso normal, sin entradas inválidas
 - [Pruebas de validación con entradas inválidas (9 min)](https://youtu.be/rHY4q4jUh5g): versión de la primera ronda
 - [Prueba de formato, rango y precios inválidos (nan, inf) (1:03 min)](https://youtu.be/wkBkuNktnps): versión de la segunda ronda
-- [Prueba escrita: formato de nombres y detección de duplicados](docs/pruebas-formato-nombres.md)
-- [Prueba escrita: guiones bajos, valores límite y duplicados con tildes](docs/pruebas-guiones-bajos-y-tildes.md)
+- [Informe de pruebas: formato de nombres y detección de duplicados](docs/pruebas-formato-nombres.md)
+- [Informe de pruebas: guiones bajos, valores límite y duplicados con tildes](docs/pruebas-guiones-bajos-y-tildes.md) (versión más reciente de las pruebas)
 
 ## Qué aprendí
 - Los fundamentos de Python: ejecutar un programa, pedir datos por consola con `input` y mostrar resultados.

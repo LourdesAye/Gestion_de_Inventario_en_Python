@@ -5,7 +5,7 @@
 | **Proyecto** | `src/TPI_final.py` |
 | **Funcionalidades bajo prueba** | Registrar Producto - ingreso de cantidad y precio usando guiones bajos y valores límite - nombres de productos duplicados con tildes - descripción de producto con menos de tres caracteres y sin letras - nombre, descripción y categoría del producto mezclando mayúsculas y minúsculas |
 | **Primera ejecución** | 9 de diciembre de 2026, commit `5023627` (*docs: aclara a qué versión del programa corresponde cada video*), rama `main` |
-| **Primer repetición tras la corrección de guiones bajos** | 15 de diciembre de 2026, commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
+| **Primera repetición tras la corrección de guiones bajos** | 15 de diciembre de 2026, commit `cd42557` (*fix: rechaza guiones bajo en números ingresados*), rama `main` |
 | **Segunda repetición tras la corrección de tildes** | 16 de diciembre de 2026, commit `47b7615` (*fix: detecta nombres duplicados aunque incluyan tildes*), rama `main` |
 | **Responsable** | Lourdes ([@LourdesAye](https://github.com/LourdesAye)) |
 | **Tipo de prueba** | Manual y funcional |
@@ -407,8 +407,8 @@ ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
 ## Qué muestra y qué no
 
 - Primera ejecución (9/12/2026):
-  - Confirma una limitació vigente: la descripción solo conserva la mayúscula inicial (caso 4, OBS-01)
-  - Mostró que los nombres de productos que se ingresaban por duplicado ignoraban las mayúsculas pero no las tildes (casos 1,8 y 12: se guardaron como productos diferentes `BANANÁ`, `BANANA` y `BÁnaná`).
+  - Confirma una limitación vigente: la descripción solo conserva la mayúscula inicial (caso 4, OBS-01)
+  - Mostró que los nombres de productos que se ingresaban por duplicado ignoraban las mayúsculas pero no las tildes (casos 1, 8 y 12: se guardaron como productos diferentes `BANANÁ`, `BANANA` y `BÁnaná`).
   - Mostró que los guiones bajos dentro de los números se aceptaban: `1_000` se interpretaba como 1000 y `1_00` como 100 (casos 5, 6 y 11, OBS-02). Es el comportamiento de `int()` y `float()` de Python.
   - Confirma que la cantidad 0 se acepta (caso 10), que nombre, descripción y categoría se guardan con el formato esperado (casos 1, 7 y 9) y que las descripciones sin letras o de menos de 3 caracteres y el precio 0 se rechazan (casos 2, 3 y 13).
 
@@ -418,6 +418,6 @@ ESE PRODUCTO YA SE ENCUENTRA EN EL STOCK
   - Muestra que los separadores de miles siguen sin contemplarse: `1,000` se interpreta como 1 (caso 24), una limitación que ya está en el README.
 
 - Repetición (16/12/2026), después de corregir OBS-03:
-  - Muestra que los nombres duplicados se comparan sin distinguir mayúsculas ni tildes (casos 27,28 y 29).
+  - Muestra que los nombres duplicados se comparan sin distinguir mayúsculas ni tildes (casos 27, 28 y 29).
 
-- Es una prueba manual: no está automatizada. OBS-01 queda como limitació documentada, sin cambio de código.
+- Es una prueba manual: no está automatizada. OBS-01 queda como limitación documentada, sin cambio de código.
