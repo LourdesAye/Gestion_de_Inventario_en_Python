@@ -61,7 +61,7 @@ Mientras armaba mi portfolio volví a este proyecto para revisarlo y documentarl
 - `.title()` ponía en mayúscula los conectores (`Bola De Fraile`): lo reemplacé por una función propia, `formatear_titulo`.
 - Nombres con y sin tildes (`Bananá` y `Banana`) que se registraban como productos distintos: ahora la comparación ignora mayúsculas y tildes (función `normalizar`).
 
-Las pruebas están documentadas en los informes de la sección siguiente. Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
+Las pruebas están documentadas en los informes de la sección «Demo y pruebas», más abajo. Las limitaciones que dejé afuera por el alcance del proyecto están documentadas arriba.
 
 ## Convención de commits
 Desde la revisión de 2026, los commits siguen el formato [Conventional Commits](https://www.conventionalcommits.org/es/v1.0.0/) (`feat:`, `fix:`, `docs:`, `refactor:`, `style:`, `chore:`). Los commits anteriores a esa revisión no usan este formato.
